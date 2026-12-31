@@ -29,7 +29,7 @@ onMounted(() => {
     },
     { rootMargin: '-45% 0px -50% 0px' },
   )
-  for (const item of [...navItems, { id: 'contact' }]) {
+  for (const item of [{ id: 'top' }, ...navItems, { id: 'contact' }]) {
     const el = document.getElementById(item.id)
     if (el) observer.observe(el)
   }
