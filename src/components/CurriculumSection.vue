@@ -4,7 +4,7 @@ import { modules } from '../data/site'
 </script>
 
 <template>
-  <section id="curriculum" class="section section--soft">
+  <section id="curriculum" class="section section--dark">
     <div class="container">
       <SectionHeading
         v-reveal
@@ -36,7 +36,7 @@ import { modules } from '../data/site'
 <style scoped>
 .modules {
   margin-top: 56px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .module {
@@ -45,7 +45,12 @@ import { modules } from '../data/site'
   gap: 32px;
   align-items: center;
   padding: 28px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s;
+}
+
+.module:hover {
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .module__head {
@@ -55,24 +60,24 @@ import { modules } from '../data/site'
 }
 
 .module__no {
-  color: var(--accent);
+  color: #8fb0ff;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .module__name {
-  color: var(--ink);
+  color: #fff;
   font-size: 20px;
   font-weight: 600;
 }
 
 .module__layer {
-  color: var(--muted);
+  color: #64748b;
   font-size: 13px;
 }
 
 .module__desc {
-  color: var(--text);
+  color: #cbd5e1;
   font-size: 15px;
 }
 
@@ -86,9 +91,8 @@ import { modules } from '../data/site'
 .module__tools li {
   padding: 2px 10px;
   border-radius: 4px;
-  background: #fff;
-  border: 1px solid var(--line);
-  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #94a3b8;
   font-size: 13px;
 }
 

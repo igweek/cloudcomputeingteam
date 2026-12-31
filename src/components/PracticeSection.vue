@@ -4,7 +4,7 @@ import { partners, practices } from '../data/site'
 </script>
 
 <template>
-  <section id="practice" class="section">
+  <section id="practice" class="section section--soft">
     <div class="container">
       <SectionHeading
         v-reveal
@@ -48,7 +48,7 @@ import { partners, practices } from '../data/site'
 
 .card {
   padding: 32px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   background: #fff;
 }
@@ -79,7 +79,7 @@ import { partners, practices } from '../data/site'
   gap: 48px;
   margin-top: 80px;
   padding-top: 48px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #dbe2ec;
 }
 
 .partners__intro h3 {
@@ -107,7 +107,7 @@ import { partners, practices } from '../data/site'
   min-height: 92px;
   padding: 20px 24px;
   border-radius: var(--radius);
-  background: var(--bg-soft);
+  background: #fff;
 }
 
 .partners__name {

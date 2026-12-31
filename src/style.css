@@ -4,7 +4,9 @@
   --muted: #64748b;
   --line: #e2e8f0;
   --bg: #ffffff;
-  --bg-soft: #f8fafc;
+  --bg-soft: #f2f5f9;
+  --bg-tint: #eaf0fb;
+  --navy: #0b1a33;
   --accent: #1d4ed8;
   --accent-soft: #eff4ff;
   --header-h: 64px;
@@ -90,6 +92,19 @@ svg {
 
 .section--soft {
   background: var(--bg-soft);
+}
+
+.section--tint {
+  background: var(--bg-tint);
+}
+
+/* 深色栏目：通过变量让通用组件自动切换配色 */
+.section--dark {
+  --heading-color: #fff;
+  --heading-desc: #94a3b8;
+  --heading-accent: #8fb0ff;
+  background: var(--navy);
+  color: #cbd5e1;
 }
 
 @media (max-width: 768px) {

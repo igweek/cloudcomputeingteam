@@ -62,8 +62,27 @@ const stack = modules.map((m, i) => ({ ...m, no: i + 1 })).reverse()
 
 <style scoped>
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: calc(var(--header-h) + 96px) 0 0;
-  background: linear-gradient(180deg, var(--accent-soft) 0%, #fff 70%);
+  background: var(--bg-tint);
+}
+
+/* 右上角一块柔和的光晕，增加层次 */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -240px;
+  right: -160px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(59, 110, 246, 0.16), transparent);
+  pointer-events: none;
+}
+
+.hero > .container {
+  position: relative;
 }
 
 .hero__grid {
@@ -194,8 +213,8 @@ const stack = modules.map((m, i) => ({ ...m, no: i + 1 })).reverse()
   align-items: center;
   gap: 24px 48px;
   margin-top: 88px;
-  padding: 32px 0;
-  border-top: 1px solid var(--line);
+  padding: 32px 0 40px;
+  border-top: 1px solid #d3ddef;
 }
 
 .stats {
@@ -232,7 +251,8 @@ const stack = modules.map((m, i) => ({ ...m, no: i + 1 })).reverse()
 
 .keywords li {
   padding: 4px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid #d3ddef;
+  background: rgba(255, 255, 255, 0.6);
   border-radius: 999px;
   color: var(--text);
   font-size: 13px;

@@ -99,7 +99,7 @@ async function submit() {
 
 <style scoped>
 .contact {
-  background: var(--ink);
+  background: var(--navy);
   color: #cbd5e1;
 }
 

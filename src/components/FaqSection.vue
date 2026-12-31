@@ -11,7 +11,7 @@ function toggle(i: number) {
 </script>
 
 <template>
-  <section id="faq" class="section">
+  <section id="faq" class="section section--tint">
     <div class="container faq">
       <div class="faq__side">
         <SectionHeading
@@ -78,11 +78,11 @@ function toggle(i: number) {
 }
 
 .faq__list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #cfd9ea;
 }
 
 .faq__item {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #cfd9ea;
 }
 
 .faq__q {

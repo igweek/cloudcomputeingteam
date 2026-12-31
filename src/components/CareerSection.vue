@@ -4,7 +4,7 @@ import { careers, employers } from '../data/site'
 </script>
 
 <template>
-  <section id="career" class="section section--soft">
+  <section id="career" class="section">
     <div class="container">
       <SectionHeading
         v-reveal

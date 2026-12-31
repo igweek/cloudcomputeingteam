@@ -28,7 +28,7 @@ defineProps<{
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
-  color: var(--accent);
+  color: var(--heading-accent, var(--accent));
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -50,7 +50,7 @@ defineProps<{
 }
 
 .heading__title {
-  color: var(--ink);
+  color: var(--heading-color, var(--ink));
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 600;
   line-height: 1.3;
@@ -59,7 +59,7 @@ defineProps<{
 
 .heading__desc {
   margin-top: 20px;
-  color: var(--muted);
+  color: var(--heading-desc, var(--muted));
   font-size: 17px;
 }
 </style>

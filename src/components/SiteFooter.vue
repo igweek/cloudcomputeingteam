@@ -15,7 +15,7 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  background: var(--ink);
+  background: var(--navy);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #64748b;
   font-size: 13px;
