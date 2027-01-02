@@ -46,15 +46,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const body = readBody(req);
   const name = clean(body.name, 80);
   const email = clean(body.email, 160);
-  const phone = clean(body.phone, 40);
+  const phone = clean(body.phone, 40).replace(/[\s-]/g, "");
   const message = clean(body.message, 1800);
 
   if (!name || !email || !phone || !message) {
     return res.status(400).json({ error: "请填写所有必填字段" });
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!/^1[3-9]\d{9}$/.test(phone)) {
+    return res.status(400).json({ error: "请填写有效的 11 位中国大陆手机号" });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return res.status(400).json({ error: "请填写有效的邮箱地址" });
+  }
+
+  if (message.length < 5) {
+    return res.status(400).json({ error: "咨询内容请至少填写 5 个字" });
   }
 
   const token = process.env.NOTION_TOKEN;
