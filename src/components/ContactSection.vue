@@ -8,33 +8,43 @@ const PHONE_RE = /^1[3-9]\d{9}$/
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 const form = reactive({ name: '', phone: '', email: '', message: '' })
-const errors = reactive({ name: '', phone: '', email: '', message: '' })
 const status = ref<Status>('idle')
-const errorMsg = ref('')
+const noticeMsg = ref('')
 
-function validateField(field: keyof typeof form): boolean {
-  const val = form[field].trim()
-  if (field === 'name') {
-    errors.name = val ? '' : '请填写您的姓名'
-  } else if (field === 'phone') {
-    if (!val) errors.phone = '请填写手机号'
-    else if (!PHONE_RE.test(val)) errors.phone = '请输入正确的 11 位中国大陆手机号'
-    else errors.phone = ''
-  } else if (field === 'email') {
-    if (!val) errors.email = '请填写邮箱地址'
-    else if (!EMAIL_RE.test(val)) errors.email = '请输入有效的邮箱地址（需包含 @ 和域名）'
-    else errors.email = ''
-  } else if (field === 'message') {
-    if (!val) errors.message = '请填写您想咨询的内容'
-    else if (val.length < 5) errors.message = '请至少输入 5 个字，方便我们了解您的问题'
-    else errors.message = ''
+const nameInput = ref<HTMLInputElement | null>(null)
+const phoneInput = ref<HTMLInputElement | null>(null)
+const emailInput = ref<HTMLInputElement | null>(null)
+const messageInput = ref<HTMLTextAreaElement | null>(null)
+
+function clearNotice() {
+  if (noticeMsg.value) {
+    noticeMsg.value = ''
+    if (status.value === 'error') status.value = 'idle'
   }
-  return !errors[field]
 }
 
-function validateAll(): boolean {
-  const keys: (keyof typeof form)[] = ['name', 'phone', 'email', 'message']
-  return keys.map(validateField).every(Boolean)
+function validate(): boolean {
+  if (!form.name.trim()) {
+    noticeMsg.value = '请先填写您的姓名'
+    nameInput.value?.focus()
+    return false
+  }
+  if (!PHONE_RE.test(form.phone.trim())) {
+    noticeMsg.value = '请填写正确的 11 位中国大陆手机号'
+    phoneInput.value?.focus()
+    return false
+  }
+  if (!EMAIL_RE.test(form.email.trim())) {
+    noticeMsg.value = '请填写有效的邮箱地址（需包含 @ 和域名）'
+    emailInput.value?.focus()
+    return false
+  }
+  if (form.message.trim().length < 5) {
+    noticeMsg.value = '咨询内容请至少填写 5 个字'
+    messageInput.value?.focus()
+    return false
+  }
+  return true
 }
 
 function onPhoneInput(e: Event) {
@@ -42,17 +52,17 @@ function onPhoneInput(e: Event) {
   const digits = el.value.replace(/\D/g, '').slice(0, 11)
   form.phone = digits
   el.value = digits
-  if (errors.phone) validateField('phone')
+  clearNotice()
 }
 
 async function submit() {
-  if (!validateAll()) {
-    status.value = 'idle'
+  if (!validate()) {
+    status.value = 'error'
     return
   }
 
   status.value = 'sending'
-  errorMsg.value = ''
+  noticeMsg.value = ''
   try {
     const res = await fetch('/api/contact', {
       method: 'POST',
@@ -63,10 +73,9 @@ async function submit() {
     if (!res.ok) throw new Error(data.error || '提交失败，请稍后重试')
     status.value = 'success'
     Object.assign(form, { name: '', phone: '', email: '', message: '' })
-    Object.assign(errors, { name: '', phone: '', email: '', message: '' })
   } catch (e) {
     status.value = 'error'
-    errorMsg.value = e instanceof Error ? e.message : '提交失败，请稍后重试'
+    noticeMsg.value = e instanceof Error ? e.message : '提交失败，请稍后重试'
   }
 }
 </script>
@@ -100,24 +109,23 @@ async function submit() {
       </div>
 
       <form v-reveal class="form" novalidate @submit.prevent="submit">
-        <label class="field" :class="{ 'is-invalid': errors.name }">
+        <label class="field">
           <span>姓名</span>
           <input
+            ref="nameInput"
             v-model.trim="form.name"
             required
             name="name"
             autocomplete="name"
             maxlength="80"
             placeholder="例如：张同学"
-            :aria-invalid="Boolean(errors.name)"
-            @blur="validateField('name')"
-            @input="errors.name && validateField('name')"
+            @input="clearNotice"
           />
-          <small v-if="errors.name" class="field__err">{{ errors.name }}</small>
         </label>
-        <label class="field" :class="{ 'is-invalid': errors.phone }">
+        <label class="field">
           <span>手机号</span>
           <input
+            ref="phoneInput"
             :value="form.phone"
             required
             type="tel"
@@ -126,15 +134,13 @@ async function submit() {
             autocomplete="tel"
             maxlength="11"
             placeholder="例如：13800138000"
-            :aria-invalid="Boolean(errors.phone)"
             @input="onPhoneInput"
-            @blur="validateField('phone')"
           />
-          <small v-if="errors.phone" class="field__err">{{ errors.phone }}</small>
         </label>
-        <label class="field field--wide" :class="{ 'is-invalid': errors.email }">
+        <label class="field field--wide">
           <span>邮箱</span>
           <input
+            ref="emailInput"
             v-model.trim="form.email"
             required
             type="email"
@@ -142,26 +148,21 @@ async function submit() {
             autocomplete="email"
             maxlength="160"
             placeholder="例如：example@qq.com"
-            :aria-invalid="Boolean(errors.email)"
-            @blur="validateField('email')"
-            @input="errors.email && validateField('email')"
+            @input="clearNotice"
           />
-          <small v-if="errors.email" class="field__err">{{ errors.email }}</small>
         </label>
-        <label class="field field--wide" :class="{ 'is-invalid': errors.message }">
+        <label class="field field--wide">
           <span>咨询内容</span>
           <textarea
+            ref="messageInput"
             v-model.trim="form.message"
             required
             name="message"
             rows="5"
             maxlength="1800"
             placeholder="例如：想了解招生分数线、课程难度或就业情况"
-            :aria-invalid="Boolean(errors.message)"
-            @blur="validateField('message')"
-            @input="errors.message && validateField('message')"
+            @input="clearNotice"
           />
-          <small v-if="errors.message" class="field__err">{{ errors.message }}</small>
         </label>
 
         <div class="form__foot field--wide">
@@ -171,8 +172,8 @@ async function submit() {
           <p v-if="status === 'success'" class="form__msg form__msg--ok" role="status">
             留言已发送，我们会尽快与您联系。
           </p>
-          <p v-else-if="status === 'error'" class="form__msg form__msg--err" role="alert">
-            {{ errorMsg }}
+          <p v-else-if="noticeMsg" class="form__msg form__msg--tip" role="alert">
+            {{ noticeMsg }}
           </p>
         </div>
       </form>
@@ -293,17 +294,6 @@ async function submit() {
   background: rgba(255, 255, 255, 0.07);
 }
 
-.field.is-invalid input,
-.field.is-invalid textarea {
-  border-color: #f87171;
-}
-
-.field__err {
-  color: #fca5a5;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
 .form__foot {
   display: flex;
   flex-wrap: wrap;
@@ -324,8 +314,8 @@ async function submit() {
   color: #86efac;
 }
 
-.form__msg--err {
-  color: #fca5a5;
+.form__msg--tip {
+  color: #93b4ff;
 }
 
 @media (max-width: 900px) {
